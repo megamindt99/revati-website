@@ -1,0 +1,35 @@
+{
+  "name": "revati-art-and-crafts",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev -p 4000",
+    "build": "next build",
+    "start": "next start -p 4000",
+    "images": "node scripts/prepare-images.mjs",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
+    "@fontsource/tiro-devanagari-marathi": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.92.0",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

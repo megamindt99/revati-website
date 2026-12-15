@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Cormorant Garamond", "Tiro Devanagari Marathi";
+    --font-sans: "Jost", "Mukta";
+    --font-deva: "Tiro Devanagari Marathi";
+    --border-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M20 2c3 4 7 6 7 8s-4 4-7 8c-3-4-7-6-7-8s4-4 7-8z' fill='%23dba932'/%3E%3Ccircle cx='3' cy='10' r='2' fill='%23dba932'/%3E%3Ccircle cx='37' cy='10' r='2' fill='%23dba932'/%3E%3C/svg%3E");
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Marathi: Devanagari matras need more vertical room, and synthetic italics look broken */
+  html[lang="mr"] :is(h1, h2, h3) {
+    line-height: 1.3 !important;
+  }
+  html[lang="mr"] .italic {
+    font-style: normal;
+  }
+  body {
+    @apply bg-cream-100 font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(232, 192, 86, 0.10), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(217, 47, 115, 0.05), transparent 35%),
+      radial-gradient(circle at 50% 100%, rgba(200, 144, 31, 0.08), transparent 45%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-maroon-800;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    @apply bg-gold-200 text-maroon-900;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold-400 ring-offset-2 ring-offset-cream-100;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-br from-maroon-600 to-maroon-800 text-cream-50 shadow-soft hover:-translate-y-0.5 hover:shadow-lift;
+  }
+  .btn-primary::after,
+  .btn-wa::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700;
+  }
+  .btn-primary:hover::after,
+  .btn-wa:hover::after {
+    @apply translate-x-full;
+  }
+  .btn-wa {
+    @apply btn bg-[#1faa53] text-white shadow-[0_10px_30px_-10px_rgba(31,170,83,0.7)] hover:-translate-y-0.5 hover:bg-[#1b9849];
+  }
+  .btn-outline {
+    @apply btn border border-maroon-700/30 bg-cream-50/60 text-maroon-800 backdrop-blur hover:border-maroon-700 hover:bg-maroon-700 hover:text-cream-50;
+  }
+  .btn-gold {
+    @apply btn bg-gradient-to-br from-gold-300 via-gold-400 to-gold-500 text-maroon-900 shadow-gold hover:-translate-y-0.5 hover:brightness-105;
+  }
+  .eyebrow {
+    @apply font-deva text-sm text-gold-600;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-gold-300/60 bg-cream-50/80 px-3 py-1 text-xs font-medium text-maroon-700;
+  }
+  .card {
+    @apply rounded-3xl border border-gold-200/60 bg-cream-50 shadow-soft;
+  }
+  .motif-border {
+    background-image: var(--border-motif);
+    background-repeat: repeat-x;
+    background-size: 40px 20px;
+    height: 20px;
+  }
+  .text-gold-gradient {
+    @apply bg-gradient-to-r from-gold-500 via-marigold-500 to-rani-500 bg-clip-text text-transparent;
+  }
+  .arch {
+    border-radius: 999px 999px 28px 28px;
+  }
+  .input {
+    @apply w-full rounded-xl border border-maroon-900/15 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-ink/40 transition focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-200;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-maroon-700/80;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
