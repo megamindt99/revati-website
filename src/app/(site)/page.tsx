@@ -19,9 +19,9 @@ export default async function HomePage() {
   const catName = Object.fromEntries(categories.map((c) => [c.id, locCategory(c, lang).name]));
   const featured = products
     .filter((p) => p.featured && p.availability !== "out_of_stock")
-    .sort((a, b) => Number(b.code === "R-15") - Number(a.code === "R-15"))
+    .sort((a, b) => Number(b.code === "R-25") - Number(a.code === "R-25"))
     .slice(0, 8);
-  const spotlight = products.find((p) => p.code === "R-15") ?? featured[0];
+  const spotlight = products.find((p) => p.code === "R-25") ?? featured[0];
   const S = spotlight ? locProduct(spotlight, lang) : null;
   const counts = Object.fromEntries(categories.map((c) => [c.id, products.filter((p) => p.categoryId === c.id).length]));
 
@@ -63,7 +63,7 @@ export default async function HomePage() {
                       <h3 className="mt-1 font-display text-xl font-semibold leading-tight text-cream-50 sm:text-3xl">{L.name}</h3>
                       <p className="mt-2 hidden text-sm text-cream-100/75 sm:line-clamp-2">{L.description}</p>
                       <span className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-gold-300 sm:text-sm">
-                        {counts[c.id] ? t("common.designs", { n: counts[c.id] }) : t("common.madeForYou")}
+                        {counts[c.id] ? counts[c.id] === 1 ? t("common.design1") : t("common.designs", { n: counts[c.id] }) : t("common.madeForYou")}
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1.5" />
                       </span>
                     </div>
@@ -145,7 +145,7 @@ export default async function HomePage() {
                 <FitImage src="/gallery/crafting-shubh-labh.webp" alt="Handcrafting a Shubh swastik fur wool rangoli" sizes="(min-width:1024px) 45vw, 90vw" />
               </div>
               <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-soft">
-                <FitImage src="/products/r-07/closeup.webp" alt="Close-up of the peacock's fur wool texture" sizes="25vw" />
+                <FitImage src="/products/r-01/closeup.webp" alt="Close-up of the peacock's fur wool texture" sizes="25vw" />
               </div>
               <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-soft">
                 <FitImage src="/products/r-02/closeup.webp" alt="Close-up of the floral mandala" sizes="25vw" />

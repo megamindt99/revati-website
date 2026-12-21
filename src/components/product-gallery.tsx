@@ -14,8 +14,9 @@ export function ProductGallery({ images, name, code }: { images: string[]; name:
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const list = images.length ? images : ["/og-image.jpg"];
   const { t } = useSite();
-  const labels = [t("p.img0"), t("p.img1"), t("p.img2")];
-  const alt = (i: number) => `${name} (${code}), ${labels[i] ?? `view ${i + 1}`}`;
+  // label each image by what it shows (file name), not by its position
+  const labels = list.map((src) => t(/scene-/.test(src) ? "p.imgScene" : /closeup/.test(src) ? "p.img1" : /poster/.test(src) ? "p.img2" : "p.img0"));
+  const alt = (i: number) => `${name} (${code}), ${labels[i]}`;
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -65,7 +66,7 @@ export function ProductGallery({ images, name, code }: { images: string[]; name:
               className={`relative aspect-square overflow-hidden rounded-2xl border-2 transition ${
                 i === active ? "border-maroon-600 shadow-soft" : "border-transparent opacity-70 hover:opacity-100"
               }`}
-              aria-label={t("p.show", { label: labels[i] ?? String(i + 1) })}
+              aria-label={t("p.show", { label: labels[i] })}
               aria-current={i === active}
             >
               <FitImage src={src} alt="" sizes="120px" />

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { repo, newId } from "@/lib/db";
 import type { Enquiry, EnquiryType } from "@/lib/types";
+import { clientIp } from "@/lib/client-ip";
 
 const TYPES: EnquiryType[] = ["product", "general", "custom", "delivery", "cart", "contact"];
 const hits = new Map<string, number[]>();
@@ -8,7 +9,7 @@ const clip = (v: unknown, n: number) => (typeof v === "string" ? v.trim().slice(
 
 /** Logs a customer enquiry (WhatsApp click or contact form) for the admin dashboard. */
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? "local";
+  const ip = clientIp(req.headers);
   const now = Date.now();
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
   if (recent.length >= 20) return NextResponse.json({ error: "Too many requests" }, { status: 429 });

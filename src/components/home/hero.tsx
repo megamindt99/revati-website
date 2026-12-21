@@ -19,7 +19,7 @@ export function Hero({ images }: { images: string[] }) {
   const yText = useTransform(scrollYProgress, [0, 1], [0, 40]);
   const rotate = useTransform(scrollYProgress, [0, 1], [0, 40]);
 
-  const slides = images.length ? images : ["/products/r-15/photo.webp"];
+  const slides = images.length ? images : ["/products/r-25/photo.webp"];
   const [i, setI] = useState(0);
   useEffect(() => {
     if (slides.length < 2) return;
@@ -140,7 +140,7 @@ export function Hero({ images }: { images: string[] }) {
             className="absolute -left-4 top-[18%] hidden rounded-2xl border border-gold-200 bg-cream-50/95 p-3 pr-5 shadow-lift backdrop-blur sm:flex sm:items-center sm:gap-3 lg:-left-14"
           >
             <span className="relative h-14 w-14 overflow-hidden rounded-xl">
-              <FitImage src="/products/r-07/photo.webp" alt="" sizes="56px" />
+              <FitImage src="/products/r-01/photo.webp" alt="" sizes="56px" />
             </span>
             <span>
               <span className="block text-[11px] font-semibold uppercase tracking-wider text-gold-600">{t("hero.mostLoved")}</span>

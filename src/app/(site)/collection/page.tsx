@@ -65,7 +65,7 @@ export default async function CollectionPage() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   {items.length > 0 ? (
                     <Link href={`/shop?category=${c.slug}`} className="btn-primary">
-                      {t("col.view", { n: num(items.length, lang) })} <ArrowRight className="h-4 w-4" />
+                      {items.length === 1 ? t("col.view1") : t("col.view", { n: num(items.length, lang) })} <ArrowRight className="h-4 w-4" />
                     </Link>
                   ) : null}
                   <WhatsAppButton intent={items.length ? { type: "general" } : { type: "custom" }} className={items.length ? "btn-outline" : "btn-wa"}>

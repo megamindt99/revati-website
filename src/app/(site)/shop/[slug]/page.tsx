@@ -18,7 +18,8 @@ import { OrnamentDivider } from "@/components/icons";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = await getProductBySlug((await params).slug);
-  if (!p) return { title: "Product not found" };
+  // notFound() here (before streaming starts) makes the response a real HTTP 404, not a "soft" 404
+  if (!p) notFound();
   const title = `${p.name} (${p.code}): Handmade Fur Wool Rangoli`;
   const description = `${p.shortDescription} Handmade, reusable fur wool rangoli by Revati Art and Crafts. Colours: ${p.colours.join(", ")}. Price on enquiry via WhatsApp.`;
   return {

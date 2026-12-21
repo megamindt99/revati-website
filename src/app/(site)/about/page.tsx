@@ -40,7 +40,7 @@ export default async function AboutPage() {
             <FitImage src="/gallery/crafting-grand-set.webp" alt="Arranging a handmade fur wool rangoli set" sizes="(min-width:1024px) 45vw, 90vw" />
           </div>
           <div className="absolute -bottom-8 -right-2 w-44 overflow-hidden rounded-3xl border-4 border-cream-50 shadow-lift sm:-right-8 sm:w-56">
-            <Image src="/products/r-12/closeup.webp" alt="Close-up of lotus rangoli" width={400} height={400} className="h-auto w-full" />
+            <Image src="/products/r-21/closeup.webp" alt="Close-up of lotus rangoli" width={400} height={400} className="h-auto w-full" />
           </div>
           <Diya className="absolute -left-4 bottom-10 h-16 w-20" />
         </Reveal>

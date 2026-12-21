@@ -66,6 +66,7 @@ const D = {
   "common.addToList": ["Add to enquiry list", "चौकशी यादीत जोडा"],
   "common.inList": ["In your enquiry list (add another)", "चौकशी यादीत आहे (आणखी जोडा)"],
   "common.designs": ["{n} designs", "{n} डिझाइन्स"],
+  "common.design1": ["1 design", "१ डिझाइन"],
   "common.madeForYou": ["Made for you", "तुमच्यासाठी बनवलेले"],
   "common.viewAll": ["View all {n} designs", "सर्व {n} डिझाइन्स पहा"],
   "common.home": ["Home", "मुख्यपृष्ठ"],
@@ -129,7 +130,7 @@ const D = {
   "home.how.title": ["Ordering is Easy", "ऑर्डर करणे सोपे आहे"],
   "home.how.sub": ["No complicated checkout. Choose what you love and talk to us directly.", "कोणतीही किचकट प्रक्रिया नाही. आवडलेली डिझाइन निवडा आणि थेट आमच्याशी बोला."],
   "home.how1": ["Choose your design", "तुमची डिझाइन निवडा"],
-  "home.how1d": ["Browse our collection and note the product code (e.g. R-15).", "आमचा संग्रह पहा आणि उत्पादन कोड लक्षात ठेवा (उदा. R-15)."],
+  "home.how1d": ["Browse our collection and note the product code (e.g. R-25).", "आमचा संग्रह पहा आणि उत्पादन कोड लक्षात ठेवा (उदा. R-25)."],
   "home.how2": ["Enquire on WhatsApp", "व्हॉट्सॲपवर चौकशी करा"],
   "home.how2d": ["Tap any WhatsApp button and your enquiry is pre-filled with the product name and code.", "कोणतेही व्हॉट्सॲप बटण दाबा, उत्पादनाचे नाव व कोड आपोआप संदेशात येईल."],
   "home.how3": ["Confirm & receive", "खात्री करा व मिळवा"],
@@ -155,7 +156,7 @@ const D = {
     "Reusable fur wool rangoli in vibrant colours. Search, filter and enquire on WhatsApp in a tap.",
     "आकर्षक रंगांतील पुन्हा वापरता येणारी फर वूल रांगोळी. शोधा, निवडा आणि एका क्लिकवर व्हॉट्सॲपवर चौकशी करा.",
   ],
-  "shop.search": ["Search peacock, lotus, swastik, R-15…", "मोर, कमळ, स्वस्तिक, R-15 शोधा…"],
+  "shop.search": ["Search peacock, lotus, swastik, R-25…", "मोर, कमळ, स्वस्तिक, R-25 शोधा…"],
   "shop.searchLabel": ["Search products", "उत्पादने शोधा"],
   "shop.clearSearch": ["Clear search", "शोध पुसा"],
   "shop.filters": ["Filters", "फिल्टर"],
@@ -208,6 +209,7 @@ const D = {
   "p.img0": ["Product photo", "उत्पादनाचा फोटो"],
   "p.img1": ["Texture close-up", "जवळून पोत"],
   "p.img2": ["Design details", "डिझाइन तपशील"],
+  "p.imgScene": ["Styled in a home", "घरातील सजावटीत"],
   "p.show": ["Show {label}", "{label} दाखवा"],
 
   // collection
@@ -218,6 +220,7 @@ const D = {
     "सहा संग्रह, एक वचन: प्रत्येक कलाकृती प्रेमाने हाताने बनवलेली, तुमच्या सणांना रंगत आणणाऱ्या रंगांत.",
   ],
   "col.view": ["View {n} designs", "{n} डिझाइन्स पहा"],
+  "col.view1": ["View 1 design", "१ डिझाइन पहा"],
   "col.ask": ["Ask on WhatsApp", "व्हॉट्सॲपवर विचारा"],
 
   // gallery

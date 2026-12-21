@@ -36,7 +36,7 @@ export function Header({ announcement }: { announcement?: string }) {
     <>
       {announcement && (
         <div className="relative z-50 bg-maroon-800 text-cream-100">
-          <p className="container-x truncate py-2 text-center text-[0.72rem] tracking-wide sm:text-xs">{announcement}</p>
+          <p className="container-x truncate py-2.5 text-center text-xs tracking-wide sm:text-sm">{announcement}</p>
         </div>
       )}
       <header
@@ -44,15 +44,15 @@ export function Header({ announcement }: { announcement?: string }) {
           scrolled ? "border-b border-gold-200/60 bg-cream-50/85 shadow-[0_8px_30px_-20px_rgba(85,18,29,.35)] backdrop-blur-xl" : "bg-transparent"
         }`}
       >
-        <div className={`container-x flex items-center justify-between gap-3 transition-all duration-500 ${scrolled ? "h-16" : "h-20"}`}>
-          <Logo />
+        <div className={`container-x flex items-center justify-between gap-3 transition-all duration-500 ${scrolled ? "h-[4.5rem]" : "h-20 sm:h-24"}`}>
+          <Logo imgClassName={`transition-all duration-500 ${scrolled ? "h-14" : "h-16 sm:h-[84px]"}`} />
 
           <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
             {NAV.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
-                className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`relative whitespace-nowrap rounded-full px-3 py-2 text-base font-medium transition-colors 2xl:px-4 2xl:text-[1.075rem] ${
                   isActive(n.href) ? "text-maroon-800" : "text-ink/70 hover:text-maroon-700"
                 }`}
               >
@@ -68,15 +68,15 @@ export function Header({ announcement }: { announcement?: string }) {
             <LangSwitch id="lang-desktop" className="hidden sm:inline-flex" />
             <WhatsAppButton
               intent={{ type: "general" }}
-              className="hidden h-10 items-center gap-2 rounded-full bg-[#1faa53] px-3 text-sm font-medium text-white transition hover:bg-[#1b9849] md:inline-flex"
-              iconClassName="h-4 w-4"
+              className="hidden h-11 items-center gap-2 rounded-full bg-[#1faa53] px-4 text-base font-medium text-white transition hover:bg-[#1b9849] md:inline-flex"
+              iconClassName="h-5 w-5"
               ariaLabel={t("wa.enquire")}
             >
               <span className="hidden 2xl:inline">{t("header.whatsapp")}</span>
             </WhatsAppButton>
             <Link
               href="/enquiry"
-              className="relative grid h-10 w-10 place-items-center rounded-full border border-maroon-700/15 bg-cream-50 text-maroon-700 transition hover:border-maroon-700/40"
+              className="relative grid h-11 w-11 place-items-center rounded-full border border-maroon-700/15 bg-cream-50 text-maroon-700 transition hover:border-maroon-700/40"
               aria-label={t("header.list", { n: count })}
             >
               <ShoppingBag className="h-[18px] w-[18px]" />
@@ -96,7 +96,7 @@ export function Header({ announcement }: { announcement?: string }) {
             </Link>
             <button
               onClick={() => setOpen(true)}
-              className="grid h-10 w-10 place-items-center rounded-full bg-maroon-700 text-cream-50 xl:hidden"
+              className="grid h-11 w-11 place-items-center rounded-full bg-maroon-700 text-cream-50 xl:hidden"
               aria-label={t("nav.openMenu")}
               aria-expanded={open}
             >
@@ -122,7 +122,7 @@ export function Header({ announcement }: { announcement?: string }) {
             >
               <div className="flex items-center justify-between">
                 <Logo />
-                <button onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center rounded-full border border-maroon-700/20" aria-label={t("nav.closeMenu")}>
+                <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full border border-maroon-700/20" aria-label={t("nav.closeMenu")}>
                   <X className="h-5 w-5" />
                 </button>
               </div>

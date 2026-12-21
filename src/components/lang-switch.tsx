@@ -27,7 +27,7 @@ export function LangSwitch({ id = "lang", className = "" }: { id?: string; class
     <div
       role="radiogroup"
       aria-label={t("lang.label")}
-      className={`relative inline-flex items-center rounded-full border border-maroon-700/15 bg-cream-50 p-1 text-xs font-semibold ${pending ? "opacity-70" : ""} ${className}`}
+      className={`relative inline-flex items-center rounded-full border border-maroon-700/15 bg-cream-50 p-1 text-sm font-semibold ${pending ? "opacity-70" : ""} ${className}`}
     >
       {OPTIONS.map((o) => {
         const active = lang === o.v;
@@ -39,7 +39,7 @@ export function LangSwitch({ id = "lang", className = "" }: { id?: string; class
             aria-label={o.full}
             lang={o.v}
             onClick={() => choose(o.v)}
-            className={`relative rounded-full px-3 py-1.5 transition-colors ${active ? "text-cream-50" : "text-maroon-700/70 hover:text-maroon-700"} ${o.v === "mr" ? "font-deva text-[0.8rem] font-normal" : ""}`}
+            className={`relative rounded-full px-3.5 py-1.5 transition-colors ${active ? "text-cream-50" : "text-maroon-700/70 hover:text-maroon-700"} ${o.v === "mr" ? "font-deva text-[0.95rem] font-normal" : ""}`}
           >
             {active && <motion.span layoutId={`${id}-pill`} className="absolute inset-0 rounded-full bg-maroon-700" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
             <span className="relative">{o.label}</span>

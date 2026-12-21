@@ -7,6 +7,7 @@ import { revalidatePath } from "next/cache";
 import { repo, newId, usingSupabase } from "./db";
 import { seedDB } from "./seed";
 import { requireAdmin } from "./session";
+import { clientIp } from "./client-ip";
 import { checkPassword, createSessionToken, SESSION_COOKIE, SESSION_TTL_SECONDS } from "./auth";
 import type { Availability, Category, EnquiryStatus, GalleryCategory, Product, SiteSettings } from "./types";
 
@@ -34,7 +35,7 @@ function refresh() {
 const attempts = new Map<string, { n: number; until: number }>();
 
 export async function loginAction(_: { error?: string } | undefined, form: FormData) {
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0] ?? "local";
+  const ip = clientIp(await headers());
   const a = attempts.get(ip);
   if (a && a.until > Date.now()) return { error: "Too many attempts. Please wait a few minutes and try again." };
 

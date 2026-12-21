@@ -1,20 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
-import { LotusIcon } from "./icons";
+import badge from "../../public/logo-badge.webp";
 
-export function Logo({ light = false, className = "" }: { light?: boolean; className?: string }) {
+/** The Revati Art and Crafts badge, used exactly as supplied (background removed only). */
+export function Logo({ light = false, className = "", imgClassName }: { light?: boolean; className?: string; imgClassName?: string }) {
   return (
-    <Link href="/" className={`group inline-flex items-center gap-2.5 ${className}`} aria-label="Revati Art and Crafts, home">
-      <span
-        className={`relative grid h-11 w-11 place-items-center rounded-full border transition-transform duration-500 group-hover:rotate-[20deg] ${
-          light ? "border-gold-300/50 bg-maroon-700 text-gold-300" : "border-gold-300 bg-gradient-to-br from-maroon-600 to-maroon-800 text-gold-300"
-        }`}
-      >
-        <LotusIcon className="h-6 w-7" />
-      </span>
-      <span className="leading-none">
-        <span className={`block font-display text-[1.6rem] font-bold tracking-tight ${light ? "text-cream-50" : "text-maroon-700"}`}>Revati</span>
-        <span className={`block text-[0.62rem] font-medium uppercase tracking-[0.28em] ${light ? "text-gold-300" : "text-gold-600"}`}>Art and Crafts</span>
-      </span>
+    <Link href="/" className={`group inline-flex shrink-0 items-center ${className}`} aria-label="Revati Art and Crafts, home">
+      <Image
+        src={badge}
+        alt="Revati Art and Crafts"
+        priority
+        sizes="240px"
+        className={`w-auto transition-transform duration-500 group-hover:scale-[1.03] ${imgClassName ?? (light ? "h-24 drop-shadow-[0_6px_18px_rgba(0,0,0,.35)]" : "h-14 sm:h-[60px]")}`}
+      />
     </Link>
   );
 }

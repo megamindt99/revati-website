@@ -8,7 +8,7 @@ backend (local JSON store for development, **Supabase / PostgreSQL + Storage** f
 
 ```bash
 npm install
-npm run images     # (once) converts the photos in "../Revati Art and Crafts" into optimised WebP in public/
+npm run images     # converts the photos in "./Revati Art and Crafts" into optimised WebP in public/
 npm run dev        # http://localhost:4000  (development, hot reload)
 # or
 npm run build && npm start   # production mode on http://localhost:4000
@@ -44,11 +44,15 @@ The site has an **EN | मराठी** switch in the header (in the menu on mo
 - The admin panel itself stays in English.
 - On Supabase, re-run `supabase/schema.sql` to add the Marathi columns. It uses `add column if not exists`, so it is safe on an existing database.
 
-## Product codes
+## Product codes & photos
 
-Codes come from the posters. Six posters don't print a code, so they were assigned the unused
-numbers in sequence. Check them and edit in **Admin → Products** if needed:
-R-01 Shubh Labh Swastik · R-02 Floral Mandala · R-03 Swastik Swirl · R-06 Pinwheel · R-08 Elegant Petal · R-16 Rangoli Toran.
+The reference for codes and photos is the **`Revati Art and Crafts`** folder inside this project (not uploaded to Git):
+
+- `1` … `24`: one folder per design. Folder number = product code (**R-01 … R-24**), matching the "24 Design Collection" overview poster (`24 rangoli.png`). Each folder holds `<n>.png` (main photo), the coded poster and lifestyle scenes.
+- `Common.png`: poster of the **Grand Festive Rangoli Set**, which is **R-25** on the website. The poster itself still prints "R-15", so re-edit it if you use it elsewhere.
+- Folder 9's poster prints "R-06" by mistake; the pinwheel is **R-09** everywhere on the site.
+
+After adding or replacing photos, run `npm run images`. It regenerates `public/products/r-xx/` (photo, scenes, close-up, poster) and the image list in `src/lib/product-images.json`.
 
 ## Going live (GitHub + Supabase + Netlify)
 
